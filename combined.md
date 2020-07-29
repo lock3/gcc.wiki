@@ -15,9 +15,50 @@ Contract versioning:
 
 In addition to the standard access levels, class members may have the `restrict` access level:  
 
-    struct Foo {
-      restrict:
-        int bar;
-    };
+```cpp
+struct Foo {
+  restrict:
+    int bar;
+};
+```
 
 Inside the module owning the `Foo` type, `bar` can be used as if it were public. Any usage of `bar` outside its owning module are treated as errors.
+
+### Views
+
+Views provide a way to restrict access to entities reachable but not explicitly `export` from outside of the owning/importing module.
+
+### Contract versioning
+
+For contracts in a context where the concrete semantic may be reinterpreted (namely templates), the idea of contract versioning has been introduced. By default the original configuration set when compiling the module itself is always used for a template function, regardless of the current configuration of an importer. Using the `-fcontract-versioning` the default is changed to versioned, or the `[[versioned]]` attribute can be selectively applied for more granular control.
+
+```cpp
+// can be applied directly to function decl
+export template<typename T>
+[[versioned]] void foo1(T t) [[ pre: t > 0 ]] { }
+
+// can be applied to a type, which implies it for all members
+export template<typename T>
+struct [[versioned]] FooT {
+  void fn1(T t) [[ pre: t > 0 ]] { }
+};
+
+export template<typename S>
+struct FooS {
+  // or it can be applied to a specific member
+  [[versioned]] void cat(S s) [[ pre: s > 0 ]] { }
+  
+  // not versioned
+  void dog(S s) [[ pre: s > 0 ]] { }
+};
+
+// can also be applied to an entire namespace
+namespace [[versioned]] foons {
+  export template<typename T>
+  void foo2(T t) [[ pre: t > 0 ]] { }
+
+  // since foo3 is not a template it cannot be versioned
+  // this is fine; foo3 will always have the module's contract configuration
+  export void foo3(int n) [[ pre: n > 0 ]] { }
+}
+```
