@@ -28,6 +28,36 @@ Inside the module owning the `Foo` type, `bar` can be used as if it were public.
 
 Views provide a way to restrict access to entities reachable but not explicitly `export` from outside of the owning/importing module.
 
+```cpp
+export module foo;
+
+export struct Foo {
+  int cat;
+  int dog;
+};
+export struct Bar {
+  int cat;
+  int dog;
+};
+export namespace foons {
+  struct Baz {
+    int cat;
+    int dog;
+  };
+}
+```
+
+```cpp
+export module bar;
+import foo;
+
+// views can be made of types
+export protected Foo permit cat; // only .cat is accessible
+export protected Bar restrict cat; // only .dog is accessible
+// or of namespaces
+export protected foons permit; // empty permit list, everything is restricted
+```
+
 ### Contract versioning
 
 For contracts in a context where the concrete semantic may be reinterpreted (namely templates), the idea of contract versioning has been introduced. By default the original configuration set when compiling the module itself is always used for a template function, regardless of the current configuration of an importer. Using the `-fcontract-versioning` the default is changed to versioned, or the `[[versioned]]` attribute can be selectively applied for more granular control.
