@@ -8,7 +8,7 @@ The four of the five concrete semantics defined in P1332 are implemented and usa
 
 ## Flags
 
-Required to enable contract support:
+Required to enable contract support:  
 `-fcontracts` Enables draft c++ contracts features.
 
 From the working draft:  
@@ -27,7 +27,7 @@ From P1332:
 `-fcontract-role=<id>:<semantics>` Given a comma delimited set of semantics, create or update a role's semantic mapping.  
 Ex: `-fcontract-role=custom:check_never_continue,check_never_continue,ignore`
 
-Other flags:
+Other flags:  
 `-fcontract-strict-declarations=[on|off]` When turned on, issues warning diagnostics for generalized redeclaration of functions (default off).
 
 ## Semantics using WD and P1290 flags
