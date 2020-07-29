@@ -1,4 +1,4 @@
-This repository implements a number of extension C++ language extensions.
+This repository implements a number of extension to the C++ Programming Language.
 
 Instructions on building the extended compiler can be found on the wiki [here](https://github.com/lock3/gcc/wiki/Building-GCC).
 
