@@ -1,0 +1,1 @@
+The `contract-labels` branch includes an alternate label based approach to configuring c++ contracts.
